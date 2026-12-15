@@ -1,0 +1,32 @@
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal .plt-lethal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  height: 28px;
+  min-width: 34px;
+  padding: 0 10px;
+  margin-left: -8px;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  background: var(--color-pkmn-outline);
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: bold;
+  font-size: var(--font-size-13, 13px);
+  line-height: 1;
+  cursor: help;
+}
+
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal.plt-has-lethal {
+  padding-right: 12px;
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal .plt-lethal i {
+  font-size: 0.85em;
+}
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal .plt-lethal.editable { cursor: pointer; }
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal .plt-lethal.wounded { background: #6e1a12; color: #fff; }
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal .plt-lethal.danger { background: #c0392b; color: #fff; }
+.pokerole.actor.sheet .character-header .sub-header .sub-container .hp-container > .internal .plt-lethal.dead { background: #120404; color: #e74c3c; }
+
+button.plt-no-mercy { border-color: #b03a2e; color: #b03a2e; }
+.plt-card.danger p, .plt-card.dies p { font-weight: bold; color: #b03a2e; }

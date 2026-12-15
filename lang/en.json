@@ -1,0 +1,617 @@
+{
+  "PRA": {
+    "Settings": {
+      "enablePassive": {
+        "Name": "Passive Abilities",
+        "Hint": "Abilities automatically modify the Pokémon's own attributes (e.g. Guts, Chlorophyll, Huge Power)."
+      },
+      "enableAuras": {
+        "Name": "Field Auras",
+        "Hint": "Abilities of other combatants affect attributes (e.g. Intimidate, Ruin Abilities, Battery). Allies and foes are determined by token disposition. All ability values count as source \"Ability\": per stat only the highest bonus and the highest penalty apply."
+      },
+      "enableRollMods": {
+        "Name": "Roll Bonuses",
+        "Hint": "Abilities appear as checkboxes in the accuracy and damage dialogs and are pre-applied."
+      },
+      "showHints": {
+        "Name": "Hints in Rolls",
+        "Hint": "Parts that are not automated (e.g. type conversion, critical hit conditions) are shown as hints in the dialog."
+      },
+      "enableFieldHooks": {
+        "Name": "Interplay with Weather & Terrain",
+        "Hint": "Requires \"Pokérole – Weather & Terrain\": protection from weather damage and checks (e.g. Sand Veil, Overcoat, Magic Guard, Cloud Nine), Levitate and type conversion in the damage roll."
+      },
+      "fieldAbilities": {
+        "Name": "Weather and Terrain Abilities",
+        "Hint": "What happens when a Pokémon with Drought, Drizzle, Electric Surge etc. enters combat. For Air Lock the GM gets a notice with a button to end the weather (unless \"Do nothing\").",
+        "off": "Do nothing",
+        "prompt": "GM gets a button in chat",
+        "auto": "Set automatically (button on stalemate)"
+      },
+      "snowWarningWeather": {
+        "Name": "Weather from Snow Warning",
+        "Hint": "Snow Warning starts \"Hail/Snow\" – which of the two weathers from Weather & Terrain should it be?",
+        "snow": "Snow",
+        "hail": "Hail"
+      },
+      "enableDefense": {
+        "Name": "Per-Target Abilities (Damage)",
+        "Hint": "Requires \"Weather & Terrain\": immunities and absorbers (e.g. Volt Absorb, Levitate, Soundproof), damage reduction (Thick Fat, Filter, Fur Coat …), Sturdy and Disguise as well as attacker abilities like Tinted Lens, Scrappy and Mold Breaker are applied per target."
+      },
+      "enableTriggers": {
+        "Name": "Triggers",
+        "Hint": "Abilities reacting to events: first hit of a type (Motor Drive, Lightning Rod …), contact (Static, Rough Skin …), faint (Moxie, Aftermath …), end of round (Speed Boost, Shed Skin …), combat entry and redirection. Ends with the combat."
+      },
+      "triggerMode": {
+        "Name": "Values from Triggers",
+        "Hint": "Apply attribute changes and field triggers directly or offer them as a button in the chat card. Chance dice and damage/healing are always buttons.",
+        "auto": "Apply automatically",
+        "prompt": "Button in the chat card"
+      },
+      "enableStatus": {
+        "Name": "Protection from Status & Reductions",
+        "Hint": "Abilities block status ailments (e.g. Limber, Insomnia, Pastel Veil) and attribute reductions from moves (Clear Body, Keen Eye …); plus Contrary, Simple, Defiant, Competitive, Guard Dog, Mirror Armor and Synchronize."
+      },
+      "enableItems": {
+        "Name": "Held Items",
+        "Hint": "The held item (\"Item\" selection on the sheet) takes effect: attributes (Light Ball, Eviolite, Iron Ball …), rolls (type items, Life Orb, Wide Lens, Choice items …), per-target damage (Expert Belt, Focus Sash, Air Balloon, Rocky Helmet …) and end of round (Leftovers, Sticky Barb). Values count as source \"Move/Item\"."
+      },
+      "enablePotions": {
+        "Name": "Potions & Healing Items",
+        "Hint": "Item cards of potions, status heals and Revives get an \"Apply\" button: choose a target, heal HP, remove status; units and bottles are used up."
+      },
+      "potionRoundLimit": {
+        "Name": "In-battle healing limit (3 HP per round)",
+        "Hint": "In battle, healing items restore at most 3 HP per round and target. Max Potion and Full Restore are exempt. Healing moves are not counted by this module."
+      },
+      "potionMedicineRoll": {
+        "Name": "Clever + Medicine in battle",
+        "Hint": "When a trainer uses a healing item in battle, they roll Clever + Medicine (required successes per the Multiple Action chart) and spend an action. On a failure the item is kept."
+      },
+      "fieldItemDuration": {
+        "Name": "Duration with weather rock / terrain extender",
+        "Hint": "Rounds that weather or terrain lasts when the user holds a matching rock (Heat Rock, Damp Rock …) or a Terrain Extender."
+      }
+    },
+    "Field": {
+      "Speaker": "Abilities",
+      "PromptTitle": "Abilities change the field:",
+      "Stalemate": "Stalemate: by the rules, the Pokémon with higher Will may keep the dominant weather/terrain.",
+      "Blocked": "{ability}: The current weather cannot be replaced.",
+      "GMOnly": "Only the GM can change the field.",
+      "Gone": "The Pokémon is no longer in combat.",
+      "Missing": "Pokérole – Functional Abilities: \"Weather & Terrain\" is not active – weather and terrain dependent abilities have no effect.",
+      "NoteConvert": "{ability}: {from} counts as {to} (effectiveness and field bonuses adjusted)",
+      "AirLockText": "Air Lock: While this Pokémon is in battle, {weather} has no effect.",
+      "AirLockButton": "End weather",
+      "NightBlocked": "{ability} would set the weather, but the field module blocks it at this time of day. Set it anyway?",
+      "IndoorBlocked": "{ability} would set the weather, but the field module blocks it in this (indoor) environment. Set it anyway?",
+      "StalemateRoll": "Roll Will",
+      "StalemateTitle": "Stalemate: Will roll",
+      "StalemateResult": "{n} successes (Will {will})",
+      "StalemateTie": "Tie – roll again.",
+      "StalemateWinner": "<b>{name}</b> prevails: {field}."
+    },
+    "Dialog": {
+      "Legend": "Abilities & Items"
+    },
+    "Entry": {
+      "accDice": "{value} accuracy dice",
+      "accConst": "{value} successes (accuracy)",
+      "dmgDice": "{value} damage dice",
+      "dmgConst": "{value} successes (damage)",
+      "critDice": "{value} dice on a critical hit",
+      "painIgnore": "Pain penalization ignored",
+      "stab": "STAB from type conversion"
+    },
+    "Note": {
+      "sheerForce": "(instead of the added effects)",
+      "hustle": "(extra Low Accuracy)",
+      "analytic": "(only if slower than the target)",
+      "superEffectiveOnly": "(only if super effective)",
+      "noGuard": "(only if declared at the start of the round)",
+      "auraBreak": "(inverted by Aura Break)",
+      "critArmor": "(Battle Armor/Shell Armor: no critical bonus)",
+      "nextMove": "(next move only)",
+      "untilEnd": "(until the end of the battle)",
+      "rivalrySame": "(target has the same gender: Strength +1)",
+      "rivalryOther": "(target has the opposite gender: Strength −1)",
+      "defeatist": "(only if the Loyalty roll with 2 successes fails)",
+      "tangledFeet": "(target is confused: extra Low Accuracy)",
+      "choiceNew": "(becomes the chosen move for this battle)",
+      "choiceLocked": "(chosen move)",
+      "choiceOther": "(other move – {move} is chosen)",
+      "brightPowder": "(extra Low Accuracy against this target)"
+    },
+    "Convert": {
+      "flying": "Normal moves count as Flying – please check effectiveness yourself.",
+      "electric": "Normal moves count as Electric – please check effectiveness yourself.",
+      "fairy": "Normal moves count as Fairy – please check effectiveness yourself.",
+      "ice": "Normal moves count as Ice – please check effectiveness yourself.",
+      "normal": "This move counts as Normal – please check effectiveness yourself.",
+      "water": "Sound moves count as Water – please check effectiveness yourself."
+    },
+    "Hint": {
+      "merciless": "If the target is poisoned, the hit counts as a critical hit.",
+      "superLuck": "The move has \"High Critical\" (stacks).",
+      "neverMiss": "The move counts as \"Never Miss\".",
+      "mindsEye": "At night every move counts as \"Never Miss\"; Normal and Fighting moves hit Ghost types.",
+      "parentalBond": "Roll the damage pool twice and keep the higher result.",
+      "sereneGrace": "+2 chance dice for all added effects of this move.",
+      "rivalry": "Same gender target: Strength +1, opposite gender: Strength −1.",
+      "critArmorMixed": "Critical hit: the bonus does not count against these targets – roll separately or subtract it.",
+      "noRecoil": "No recoil damage for this Pokémon.",
+      "supersweet": "Foes in range cannot evade this move.",
+      "reaction1": "The move counts as \"Reaction 1\".",
+      "mycelium": "The move counts as \"Never Miss\" and \"Late Reaction 1\".",
+      "unawareSelf": "Increases and reductions of the target’s attributes are ignored.",
+      "unawareTarget": "The target ignores increases and reductions of the attacker’s attributes.",
+      "libero": "The Pokémon changes to the move’s type before attacking.",
+      "noReaction": "Reaction moves cannot be used against this target.",
+      "goodAsGold": "The target cannot be targeted by support moves.",
+      "wonderSkin": "Chance dice of added effects against this target −2.",
+      "shieldDust": "Added effects from chance dice do not affect this target.",
+      "magicBounce": "Support moves against this target are bounced back to the attacker.",
+      "weightUser": "The user's weight is raised/lowered at the GM's discretion – adjust the damage dice.",
+      "weightTarget": "The target is heavier/lighter due to its ability (GM's discretion) – adjust the damage dice.",
+      "stickyHold": "The target's item can't be removed, stolen or swapped.",
+      "suctionCups": "The target can't be forced to switch out."
+    },
+    "Sheet": {
+      "Automated": "Ability automated",
+      "NoPassiveNow": "No attribute change right now (may apply in rolls or under conditions).",
+      "NotCounted": "not counted – same source, higher value present",
+      "ItemAutomated": "Item automated"
+    },
+    "Defense": {
+      "Immune": "{ability}: no damage.",
+      "HealButton": "{name}: heal {n} HP (instead of damage)",
+      "Flat": "{ability}: total damage {n}",
+      "TintedLens": "{ability}: one resistance ignored.",
+      "IgnoreImmunity": "{ability}: immunity ignored.",
+      "IgnoredAbility": "{ability} ignores {target}.",
+      "TeraShell": "{ability}: full HP – the hit counts as not very effective.",
+      "Infiltrator": "{ability}: force field ignored.",
+      "Disguise": "{ability}: damage reduced to 0 (once per scene).",
+      "Sturdy": "{ability}: stays at 1 HP (once per scene).",
+      "IceFace": "{ability}: check Ice Face – 2 damage break the ice (form change)."
+    },
+    "Trigger": {
+      "Apply": "Apply",
+      "NoGM": "No GM online – the trigger cannot be saved.",
+      "NotOwner": "Only the GM or the owner may do that.",
+      "Stat": "{ability} ({name}): {changes}",
+      "DiceScene": "{ability} ({name}): +{n} dice for {type} moves until the end of the battle",
+      "DiceNext": "{ability} ({name}): +{n} dice for the next {type} move",
+      "ContactChance": "{ability} ({name}):",
+      "Chance": "{n} chance dice: {ailment} for {name}",
+      "ChanceRandom": "{n} chance dice: {ailments} for {name}",
+      "ChanceOnly": "{n} chance dice",
+      "ChanceSuccess": "Chance roll success!",
+      "ChanceFail": "Chance roll failure.",
+      "AilmentApplied": "{name}: {ailment} applied.",
+      "AilmentAlready": "{name} already has {ailment}.",
+      "AilmentImmune": "{name} is immune to {ailment}.",
+      "AilmentFailed": "{ailment} could not be applied to {name}.",
+      "RoughSkin": "{ability}: {name} chooses –",
+      "Damage": "{name}: {n} damage",
+      "TypelessDice": "{n} dice of typeless damage",
+      "Damp": "{ability} has no effect (Damp is on the field).",
+      "Aftermath": "{ability}: {name} takes damage",
+      "SwitchOut": "{ability}: {name} is at half HP – returns to its Poké Ball.",
+      "Notice": "{ability} ({name}) is triggered.",
+      "Field": "{ability} ({name}): {field}",
+      "FieldBlocked": "The current weather/terrain cannot be replaced.",
+      "Heal": "{name}: heal {n} HP",
+      "Healed": "{name} heals {n} HP.",
+      "CureChance": "{n} chance dice: cure {name}'s status",
+      "CureAll": "Cure all of {name}'s status",
+      "Cured": "{name}: {ailments} cured.",
+      "RoundAbility": "{ability} ({name}):",
+      "PoisonHeal": "{ability} ({name}): heals instead of poison damage –",
+      "EndOfRound": "End of round {round} – Abilities",
+      "StartOfRound": "Round {round} – Abilities",
+      "Entry": "Battle start – Abilities",
+      "Redirect": "{ability}: {name} draws in {move}!",
+      "QuickDraw": "{name} acts first this round.",
+      "NoAbilityDamage": "{name} takes no damage from abilities due to {ability}.",
+      "WonderSkin": "{ability}: no chance dice against {name}.",
+      "ColorChange": "{ability}: {name} becomes {type} type.",
+      "LiquidOoze": "{ability}: {name} takes damage instead of healing.",
+      "Truant": "{ability} ({name}): Loyalty roll (2 successes) – otherwise it loafs around this round.",
+      "EarlyBird": "{ability}: {name} only needs 2 successes on its {attr} roll to wake up (not after Rest)."
+    },
+    "Status": {
+      "AilmentBlocked": "{name} is protected from {ailment} by {ability}.",
+      "StatBlocked": "{ability}: {name}'s {stat} cannot be reduced.",
+      "MirrorArmor": "{ability} ({name}): The {stat} reduction ({n}) bounces back to {target} – please apply it there.",
+      "GuardDog": "{ability} ({name}): Strength rises by 2 instead.",
+      "Contrary": "{ability} ({name}): The change is inverted.",
+      "Synchronize": "{ability} ({name}): {target} also suffers {ailment} – please apply it there (immunities apply).",
+      "AilmentDamage": "{name} takes {n} damage from {ailment}.",
+      "NoAilmentDamage": "{name} takes no damage from {ailment} due to {ability}.",
+      "ApplyDamage": "Apply damage",
+      "LethalNote": "Of this, {n} is lethal damage (optional rule active)."
+    },
+    "Item": {
+      "Speaker": "Items",
+      "HighCrit": "The move has \"High Critical\".",
+      "Reaction5": "The chosen move has \"Reaction 5\".",
+      "LifeOrb": "The move also gains \"Recoil\".",
+      "LoadedDice": "+2 chance dice for each added effect.",
+      "PowerHerb": "Power Herb: no charge needed (single use).",
+      "SafetyGoggles": "The target is immune to the added effects of powder moves.",
+      "Consume": "Use up {item}",
+      "Consumed": "Item used up.",
+      "Gone": "The item is no longer there.",
+      "Flat": "{item}: total damage {n}",
+      "LifeOrbRecoil": "{item}: {name} takes recoil.",
+      "Immune": "{item}: {name} takes no damage.",
+      "Pops": "{name}'s {item} pops!",
+      "FocusSash": "{item}: {name} hangs on with 1 HP.",
+      "StickyBarb": "{item} sticks to {name}.",
+      "EjectButton": "{item}: {name} is switched out.",
+      "RedCard": "{item}: {name} must switch out.",
+      "EndOfRound": "End of round {round} – Items",
+      "Entry": "Battle start – Items",
+      "LeftoversLast": "Used up afterwards:",
+      "Orb": "Apply status to {name}",
+      "UmbrellaNote": "{item}: The weather has no effect on this move.",
+      "DestinyKnot": "{item} ({name}): {target} falls in love as well – please apply it there.",
+      "RedCardSuction": "{item}: {name} can't be switched out because of {ability}.",
+      "Extended": "{item}: lasts {n} rounds.",
+      "Seed": "<b>{name}</b> – {item} ({terrain}): {changes}",
+      "SeedTitle": "Seeds"
+    },
+    "Potion": {
+      "Apply": "Apply",
+      "Title": "Apply {item}",
+      "Target": "Target",
+      "Amount": "HP to heal",
+      "HP": "HP",
+      "Use": "Apply",
+      "Cancel": "Cancel",
+      "UnitsInfo": "Bottles: {text} (1 unit = 1 HP, one bottle per use).",
+      "RoundRoom": "In-battle limit: {left} of {limit} HP left this round.",
+      "NoTarget": "No target – please target a token.",
+      "Empty": "No units left.",
+      "Fainted": "fainted",
+      "Blocked": "healing blocked until tomorrow",
+      "NotFainted": "{name} has not fainted.",
+      "BlockedTitle": "Healing blocked",
+      "BlockedAsk": "{name} already received a Max Potion or Full Restore today and can't be healed further until the next day. Lift the block?",
+      "BlockedWarn": "{name} can't be healed further until the next day (Max Potion / Full Restore). The GM can lift the block.",
+      "BlockedNote": "{name}: no HP healing until the next day.",
+      "BlockSet": "{name} can't be healed further until the next day.",
+      "LimitReached": "{name} already received {limit} HP of healing this round.",
+      "NothingToHeal": "{name} is already at full HP.",
+      "NoStatus": "{name} has no condition this item heals.",
+      "Healed": "{name} heals {n} HP.",
+      "Full": "{name} heals all HP.",
+      "Revived": "{name} regains consciousness ({hp} HP).",
+      "Stabilized": "{name} is stabilized but stays fainted (that needs a Revive).",
+      "Cured": "{name}: {ailments} cured.",
+      "Used": "{user} uses {item} on {name}.",
+      "LeftItems": "Left: {n}.",
+      "LeftNone": "The item is used up.",
+      "Failed": "The item could not be applied.",
+      "MedicineFlavor": "Clever + Medicine (use item)",
+      "MedicineResult": "{n} successes (needs {req})",
+      "MedicineOk": "The item is applied.",
+      "MedicineFail": "Failed – the item is kept.",
+      "LethalShort": "{n} lethal",
+      "LethalInfo": "Lethal wounds: {n} – cost 2 units per point and are healed after regular HP.",
+      "LethalHealed": "Of these, {n} lethal wound(s) closed ({units} units).",
+      "LethalNoRevive": "{name} has too many lethal wounds – a Revive isn't enough (needs Max Revive or Revival Herb).",
+      "Bottle": "Bottle",
+      "BottleOpen": "Opened: {open}/{size} units",
+      "BottleNew": "New bottle: {size} units ({n} full)",
+      "OpenShort": "opened {open}/{size}",
+      "FullShort": "{n} full",
+      "LeftBottles": "Left: {text}."
+    },
+    "Berry": {
+      "Speaker": "Berries",
+      "Eats": "{name} eats {item}.",
+      "Stolen": "{name} snatches {item} from {target} and eats it.",
+      "Cured": "{name} is cured: {ailments}.",
+      "Healed": "{name} heals {n} HP.",
+      "LethalHealed": "It also heals {n} Lethal Damage.",
+      "Limit": "In-battle healing limit: at most {limit} HP per round.",
+      "NoEffect": "The berry has no effect on {name}.",
+      "CheekPouch": "{ability}: {name} heals {n} more HP.",
+      "CudChew": "{ability}: {name} chews {item} again – the berry works a second time this battle.",
+      "Harvest": "{ability}: {item} will grow back after the battle.",
+      "HarvestDone": "After the battle, {name} has grown back: {items}.",
+      "Unnerved": "{name} can't eat {item} – {foe} makes it nervous with {ability}.",
+      "TriggerStatus": "{name} could eat {item} now.",
+      "TriggerHp": "{name} is below half HP and could eat {item}.",
+      "Eat": "Eat {item}",
+      "Feed": "Feed",
+      "StealNote": "{name} can eat the target's {item}.",
+      "StealButton": "Eat {item}"
+    },
+    "Herb": {
+      "WhiteTrigger": "{name}'s attributes were lowered – {item} can restore them.",
+      "WhiteUse": "Use {item}",
+      "WhiteDone": "{item}: {name}'s lowered attributes are restored.",
+      "Power": "{item}: {name} doesn't need to charge {move}."
+    },
+    "Extra": {
+      "Dancer": "{ability}: {name} may use {move} right away as a free action with {n} accuracy successes – damage is rolled as usual.",
+      "DancerRampage": "Rampage moves only once.",
+      "Gulp": {
+        "gulping": "{ability}: {name} changes to Gulping Form.",
+        "gorging": "{ability}: {name} changes to Gorging Form.",
+        "Spit": "{ability}: {name} spits at {target}!",
+        "Paralyze": "{name}: Paralysis"
+      },
+      "Symbiosis": "{ability}: {name} passes {item} to {target}.",
+      "Receiver": "{ability}: {name} can take over {copied} from {target} for 24 hours.",
+      "CopyButton": "Take over {copied}",
+      "Copied": "{name} now has {copied} (24 hours).",
+      "CopyExpired": "{name}'s copied ability expired: {list}.",
+      "Regenerator": "{ability}: {name} can recover up to {n} HP today outside of battle.",
+      "Regenerated": "{name} regenerates {n} HP and {l} Lethal Damage.",
+      "RegenUsed": "Regenerator has already been used today."
+    },
+    "Moves": {
+      "NoLowAcc": "no Low Accuracy",
+      "LowAcc4": "Low Accuracy rises to 4",
+      "NeverMiss": "never misses",
+      "TypeTo": "becomes {type}-type (+2 dice)",
+      "HydroSteam": "sun does not reduce its damage, +2 dice",
+      "ExtraTarget": "may hit one more target",
+      "Reaction1": "has Reaction 1",
+      "NeedsTerrain": "Fails without an active terrain.",
+      "NeedsSnow": "Fails unless Hail or Snow is active.",
+      "Growth": "Strength and Special rise by 2 instead of 1.",
+      "NoCharge": "no charge needed",
+      "DoubleCharge": "needs two charge actions",
+      "HealComplete": "becomes a Complete Heal",
+      "HealMinor": "heals only 1 HP",
+      "HealCompleteNote": "{move}: Complete Heal ({source}).",
+      "HealMinorNote": "{move}: heals only 1 HP ({source}).",
+      "Night": "Night",
+      "NoteType": "{move} becomes {type}-type."
+    },
+    "Shape": {
+      "Title": "Form change",
+      "Changed": "<b>{name}</b> – {ability}: becomes {type}-type.",
+      "Restored": "<b>{name}</b> – {ability}: back to its original type.",
+      "IceFace": "<b>{name}</b> – {ability}: the ice re-forms in snow/hail."
+    },
+    "LockOn": {
+      "Name": "Lock-On",
+      "Note": "next move after Lock-On"
+    },
+    "MindReader": {
+      "Name": "Mind Reader",
+      "Note": "next move against this target",
+      "EvadeNote": "+{n} automatic successes against this attacker",
+      "NoTarget": "Mind Reader: target the foe first, so the bonus knows whom it applies to."
+    }
+  },
+  "PBUFF": {
+    "Category": {
+      "move": "Move/Item",
+      "field": "Field effect",
+      "ability": "Ability"
+    },
+    "Hint": "Within a category only the highest value counts – different categories stack. By the rulebook, moves and items don't stack with each other, so they share one category.",
+    "ThisCategory": "Values for: {category}",
+    "ClearCategory": "Clear this category",
+    "Total": "Total of all categories",
+    "Settings": {
+      "Enabled": {
+        "Name": "Buffs/debuffs by source",
+        "Hint": "Splits increases and reductions on the Effects tab into Move/Item, Field effect and Ability. Within a category only the highest value counts; categories stack. Values from move effects go to \"Move/Item\" automatically."
+      }
+    },
+    "Auto": "automatic",
+    "NotCounted": "not counted (same source, higher value present)",
+    "TotalAuto": "Total from all categories, incl. automatic values"
+  },
+  "PSH": {
+    "Title": "Shield Moves",
+    "NoGM": "No GM is online – shield effects can't be saved.",
+    "NotAllowed": "Only the GM or the owner of the shielded Pokémon can do this.",
+    "OnePerRound": "{name} has already used a Shield Move this round.",
+    "FieldMissing": "Pokérole – Shield Moves: damage reduction needs pokerole-field with automatic damage rolls turned on.",
+    "UnseenFist": "Unseen Fist",
+    "ApplyDamage": "Apply Damage",
+    "Card": {
+      "Active": "{move} protects {name}!",
+      "Failed": "{name}'s {move} failed.",
+      "Targets": "Protected: {names}",
+      "UntilHit": "Lasts until the next hit, at most until the end of the round.",
+      "UntilRound": "Lasts until the end of the round.",
+      "UntilRoundEndure": "Lasts until the end of the round and recharges on the user's next turn.",
+      "Penalty": "Shield Move in a row: Low Accuracy {n} was applied.",
+      "NextPenalty": "Another Shield Move next round: Low Accuracy {n}."
+    },
+    "Desc": {
+      "Reduce": "−{n} damage from Physical/Special Moves",
+      "ReduceReaction": "−{n} damage from Reaction Moves",
+      "Negate": "negates added effects",
+      "NegateReaction": "negates added effects of Reaction Moves",
+      "ContactStat": "contact: {stat} {n}",
+      "ContactAilment": "contact: {ailment}",
+      "ContactDice": "contact: {n} dice typeless damage",
+      "Endure": "stays at 1 HP instead of fainting"
+    },
+    "Damage": {
+      "Reduced": "{shield}: −{n} damage",
+      "Ignored": "{move} ignores {shield}.",
+      "Broken": "The shield of {name} is gone for the rest of the round.",
+      "Endure": "{shield}: {name} endures the hit with 1 HP!"
+    },
+    "Effect": {
+      "Negated": "{shield} negates the added effect on {name}."
+    },
+    "Contact": {
+      "Text": "{attacker} touched {shield} of {defender}!",
+      "StatButton": "{name}: {stat} {n}",
+      "AilmentButton": "{name}: {ailment}",
+      "DiceButton": "Roll {n} dice against {name}",
+      "DiceResult": "{name} takes {n} typeless damage (ignores defenses).",
+      "StatDone": "{name}: {stat} {n}",
+      "AilmentDone": "{name}: {ailment}",
+      "AlreadyHas": "{name} already has this ailment.",
+      "Immune": "{name} is immune to it."
+    },
+    "Tracker": {
+      "Spent": "used up",
+      "GMHint": "Click: remove shields"
+    },
+    "Stat": {
+      "Strength": "Strength",
+      "Dexterity": "Dexterity",
+      "Special": "Special",
+      "Defense": "Defense",
+      "SpDefense": "Sp. Defense"
+    },
+    "Settings": {
+      "enabled": {
+        "Name": "Automate Shield Moves",
+        "Hint": "Shield Moves become active after a successful accuracy roll and protect in the damage roll."
+      },
+      "duration": {
+        "Name": "Shield Moves: Shield duration",
+        "Hint": "A Shield Move is a reaction to one attack. Choose whether it only catches the next hit or stays up for the whole round (Endure always lasts the round).",
+        "attack": "Next hit (at most until round end)",
+        "round": "Whole round"
+      },
+      "onePerRound": {
+        "Name": "Shield Moves: Only one Shield Move per round",
+        "Hint": "Blocks a second Shield Move by the same Pokémon in the same round."
+      },
+      "penaltyGrowth": {
+        "Name": "Shield Moves: Penalty for Shield Moves in a row",
+        "Hint": "Low Accuracy when a Shield Move is used in consecutive rounds. Resets after a round without one.",
+        "double": "Doubling: 2, 4, 8 …",
+        "linear": "Linear: 2, 4, 6 …"
+      },
+      "negateEffects": {
+        "Name": "Shield Moves: Negate added effects",
+        "Hint": "Added-effect buttons of foe moves skip targets protected by Protect, Detect, Wide Guard etc."
+      },
+      "contactEffects": {
+        "Name": "Shield Moves: Contact effects",
+        "Hint": "King's Shield, Spiky Shield, Baneful Bunker etc.: a chat card with a button when a non-ranged physical move hits the shield."
+      }
+    }
+  },
+  "PMA": {
+    "Settings": {
+      "enabled": {
+        "Name": "Automate Multiple Actions",
+        "Hint": "Double, Triple and Successive Actions are handled in one go from the Accuracy button: choose the count, roll every accuracy with rising required successes, then roll damage per hit."
+      },
+      "fixedCount": {
+        "Name": "Multiple Actions: Always perform Double/Triple fully",
+        "Hint": "On: Double Action is always performed 2×, Triple Action always 3×. Off: choose beforehand like Successive Actions (\"up to\", as in the rulebook). Successive Actions always asks."
+      },
+      "perHit": {
+        "Name": "Multiple Actions: Per-hit special rules",
+        "Hint": "Triple Axel and Triple Kick (Low Accuracy and extra dice per hit), Rollout and Ice Ball (extra die on the 5th hit), Scale Shot and Triple Arrows (note when every action hits)."
+      }
+    },
+    "AskTitle": "{move}: How many times?",
+    "AskHint": "Actions left this round: {remaining}. All actions go to the same target.",
+    "Required": "Required successes",
+    "Kind": {
+      "double": "Double Action: the same move up to {max}× this turn.",
+      "triple": "Triple Action: the same move up to {max}× this turn.",
+      "successive": "Successive Actions: the same move up to {max}× this turn – call it beforehand."
+    },
+    "Short": {
+      "double": "Double Action",
+      "triple": "Triple Action",
+      "successive": "Successive Actions"
+    },
+    "Capped": "Only {n} of {max} actions left this round.",
+    "NoActions": "You can't take any more actions this round.",
+    "AlreadyUsed": "This move has already been used this round.",
+    "Disabled": "This move is disabled.",
+    "NotAuthor": "Only the card's author or the GM can do that.",
+    "Failed": "The multiple action could not be completed – see the console for details.",
+    "Summary": "{hits} of {n} actions hit.",
+    "Action": "Action {n}:",
+    "Hit": "hit",
+    "Miss": "miss",
+    "Unknown": "result unclear – please check",
+    "Damage": "Damage – hit {n}",
+    "DamageExtra": "Damage – hit {n} (+{dice} dice)",
+    "SameTarget": "All hits go to the same target – keep it targeted and roll damage per hit.",
+    "CardGone": "The original move card is no longer available.",
+    "DialogHit": "Hit {n}",
+    "DialogExtra": "+{dice} dice already added",
+    "AllHit": {
+      "ScaleShot": "All 5 actions hit: the user's Dexterity +1, Defense −1.",
+      "TripleArrows": "All 3 hits landed: the user's physical and special moves gain \"High Critical\" for the scene."
+    },
+    "ReactionHint": "Before the next action the foe may react (Clash/Evade on the accuracy card). If the reaction succeeds, don't roll damage.",
+    "Next": "Roll action {n} of {count} (needs {req})",
+    "Abort": "End series",
+    "SummaryAborted": "Series ended after {n} of {count} actions – {hits} hits."
+  },
+  "PLT": {
+    "Title": "Lethal Damage",
+    "Toggle": "Lethal Damage (optional rule) on/off",
+    "On": "Lethal Damage is active.",
+    "OnHint": "Damage beyond 0 HP becomes lethal. Next to \"Apply Damage\" there is \"☠ No Mercy\" for moves used with lethal intent.",
+    "Off": "Lethal Damage is off.",
+    "OffHint": "Damage is handled normally again. Existing lethal wounds stay on the sheet.",
+    "NoMercy": "No Mercy",
+    "NoMercyHint": "Apply the whole damage as lethal damage (\"No Mercy\" order).",
+    "NoGM": "No GM online – lethal damage cannot be saved.",
+    "Capped": "{name}: lethal wounds cap HP at {cap}.",
+    "Warn": {
+      "Wounded": "{name} took lethal damage ({n}). Left unattended, the rules add 1 point every hour.",
+      "Danger": "{name} is at risk of dying: {n} lethal damage at {max} max HP. One more point would be fatal.",
+      "Dies": "By the rules, {name} would not have survived ({n} lethal damage at {max} max HP). What happens is up to the GM."
+    },
+    "Sheet": {
+      "Title": "Lethal Damage",
+      "Value": "{n} of {max}",
+      "Cap": "Reachable HP: at most {cap}",
+      "None": "No lethal wounds",
+      "Danger": "At risk of dying!",
+      "Dead": "Beyond the limit – GM decides",
+      "GMHint": "Click: +1 · Right-click: −1 (healing)"
+    },
+    "Settings": {
+      "active": {
+        "Name": "Lethal Damage active",
+        "Hint": "Optional rule. Off: damage is handled normally. On: damage beyond 0 HP becomes lethal and the \"No Mercy\" button appears. Quick toggle via the skull in the token controls."
+      },
+      "ailmentLethal": {
+        "Name": "Lethal Damage: Lethal ailment damage",
+        "Hint": "2nd/3rd degree burns and Badly Poisoned deal lethal damage while the rule is active (needs \"Pokérole – Functional Abilities\" to mark it)."
+      },
+      "showWhenActive": {
+        "Name": "Lethal Damage: Always show the counter while active",
+        "Hint": "Shows the skull counter on the sheet even at 0 while the rule is active. Otherwise it only appears when there are lethal wounds."
+      }
+    }
+  },
+  "PBR": {
+    "Merge": {
+      "Intro": "Pokérole – Battle Rules replaces these modules that are still active:",
+      "Question": "Turn them off and reload now? Saved data (lethal damage, buffs, potions, combat states, settings) is carried over automatically afterwards. The old data is kept.",
+      "StillActive": "Pokérole – Battle Rules: the old single modules are still active – effects apply twice. Please turn them off in Manage Modules.",
+      "PlayerWarn": "Pokérole – Battle Rules: the GM still has to turn off the old single modules.",
+      "Migrated": "Pokérole – Battle Rules: data carried over ({docs} documents, {settings} settings).",
+      "Failed": "Pokérole – Battle Rules: carrying over the data failed – details in the console (F12). The old data is unchanged."
+    },
+    "Badge": {
+      "ShieldUsed": "Shield Move already used this round.",
+      "ShieldStreak": "Next Shield Move: Low Accuracy {n}.",
+      "Choice": "Choice item: locked into {move}.",
+      "HealLimit": "Healing limit reached ({n} HP this round).",
+      "HealBlock": "Healing blocked until the next day (Max Potion / Full Restore).",
+      "Lethal": "Lethal damage: {n}"
+    }
+  }
+}

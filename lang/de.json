@@ -1,0 +1,617 @@
+{
+  "PRA": {
+    "Settings": {
+      "enablePassive": {
+        "Name": "Passive Fähigkeiten",
+        "Hint": "Fähigkeiten verändern automatisch die eigenen Werte (z. B. Adrenalin, Chlorophyll, Kraftkoloss)."
+      },
+      "enableAuras": {
+        "Name": "Feld-Auren",
+        "Hint": "Fähigkeiten anderer Kampfteilnehmer wirken auf die Werte (z. B. Bedroher, Unheils-Fähigkeiten, Batterie). Verbündete und Gegner werden über die Token-Disposition erkannt. Alle Fähigkeitswerte gelten als Herkunft „Fähigkeit“: Pro Wert zählt nur der höchste Bonus und der höchste Malus."
+      },
+      "enableRollMods": {
+        "Name": "Boni in Würfen",
+        "Hint": "Fähigkeiten erscheinen im Genauigkeits- und Schadensdialog als Häkchen und werden vorbelegt."
+      },
+      "showHints": {
+        "Name": "Hinweise in Würfen",
+        "Hint": "Nicht automatisierte Teile (z. B. Typumwandlung, Volltreffer-Bedingungen) werden im Dialog als Hinweis angezeigt."
+      },
+      "enableFieldHooks": {
+        "Name": "Zusammenspiel mit Wetter & Feldern",
+        "Hint": "Benötigt „Pokérole – Wetter & Felder“: Schutz vor Wetterschaden und -proben (z. B. Sandschleier, Wetterfest, Magieschild, Wolke Sieben), Schwebe sowie Typumwandlung im Schadenswurf."
+      },
+      "fieldAbilities": {
+        "Name": "Wetter- und Feld-Fähigkeiten",
+        "Hint": "Was passiert, wenn ein Pokémon mit Dürre, Niesel, Elektro-Erzeuger & Co. den Kampf betritt. Bei Klimaschutz erhält die SL einen Hinweis mit Knopf zum Beenden des Wetters (außer bei „Nichts tun“).",
+        "off": "Nichts tun",
+        "prompt": "SL bekommt einen Knopf im Chat",
+        "auto": "Automatisch setzen (bei Pattsituation Knopf)"
+      },
+      "snowWarningWeather": {
+        "Name": "Wetter durch Hagelalarm",
+        "Hint": "Hagelalarm (Snow Warning) startet „Hail/Snow“ – welches der beiden Wetter von „Wetter & Felder“ soll es sein?",
+        "snow": "Schnee",
+        "hail": "Hagel"
+      },
+      "enableDefense": {
+        "Name": "Fähigkeiten pro Ziel (Schaden)",
+        "Hint": "Benötigt „Wetter & Felder“: Immunitäten und Absorber (z. B. Voltabsorber, Schwebe, Lärmschutz), Schadensreduktion (Speckschicht, Filter, Fellkleid …), Robustheit und Kostümspuk sowie Angreifer-Fähigkeiten wie Aufwertung, Rauflust und Überbrückung werden je Ziel verrechnet."
+      },
+      "enableTriggers": {
+        "Name": "Auslöser",
+        "Hint": "Fähigkeiten, die auf Ereignisse reagieren: erster Treffer eines Typs (Starthilfe, Blitzfänger …), Kontakt (Statik, Rauhaut …), K.-o. (Hochmut, Finalschlag …), Rundenende (Temposchub, Expidermis …), Kampfbeginn und Umlenken. Endet mit dem Kampf."
+      },
+      "triggerMode": {
+        "Name": "Werte aus Auslösern",
+        "Hint": "Werte-Änderungen und Feld-Auslöser direkt anwenden oder als Knopf in der Chatkarte anbieten. Chance-Würfel und Schaden/Heilung sind immer Knöpfe.",
+        "auto": "Automatisch anwenden",
+        "prompt": "Knopf in der Chatkarte"
+      },
+      "enableStatus": {
+        "Name": "Schutz vor Status & Senkungen",
+        "Hint": "Fähigkeiten blockieren Statusprobleme (z. B. Flexibilität, Insomnia, Pastellhülle) und Werte-Senkungen durch Attacken (Neutraltorso, Scharfblick …); dazu Umkehrung, Wankelmut, Siegeswille, Unbeugsamkeit, Wachhund, Spiegelrüstung und Synchro."
+      },
+      "enableItems": {
+        "Name": "Gehaltene Items",
+        "Hint": "Das gehaltene Item (Auswahl „Item“ im Bogen) wirkt: Werte (Light Ball, Eviolite, Iron Ball …), Würfe (Typ-Items, Life Orb, Wide Lens, Choice-Items …), Schaden pro Ziel (Expert Belt, Focus Sash, Air Balloon, Rocky Helmet …) und Rundenende (Leftovers, Sticky Barb). Werte zählen als Herkunft „Attacke/Item“."
+      },
+      "enablePotions": {
+        "Name": "Tränke & Heil-Items",
+        "Hint": "Item-Karten von Tränken, Status-Heilern und Revive erhalten einen Knopf „Anwenden“: Ziel wählen, KP heilen, Status entfernen, Einheiten und Flaschen werden verbraucht."
+      },
+      "potionRoundLimit": {
+        "Name": "Heillimit im Kampf (3 KP pro Runde)",
+        "Hint": "Im Kampf heilen Heil-Items höchstens 3 KP pro Runde und Ziel. Max Potion und Full Restore sind ausgenommen. Heil-Attacken zählt das Modul nicht mit."
+      },
+      "potionMedicineRoll": {
+        "Name": "Clever + Medicine im Kampf",
+        "Hint": "Setzt ein Trainer im Kampf ein Heil-Item ein, würfelt er Clever + Medicine (benötigte Erfolge nach der Mehrfach-Aktions-Tabelle) und verbraucht eine Aktion. Bei Misserfolg bleibt das Item erhalten."
+      },
+      "fieldItemDuration": {
+        "Name": "Dauer mit Wetter-Stein / Feld-Verlängerer",
+        "Hint": "Runden, die Wetter oder Felder halten, wenn der Auslöser einen passenden Stein (Heat Rock, Damp Rock …) oder einen Terrain Extender trägt."
+      }
+    },
+    "Field": {
+      "Speaker": "Fähigkeiten",
+      "PromptTitle": "Fähigkeiten verändern das Feld:",
+      "Stalemate": "Pattsituation: Laut Regeln kann das Pokémon mit mehr Willen das dominante Wetter/Feld behalten.",
+      "Blocked": "{ability}: Das aktuelle Wetter lässt sich nicht verdrängen.",
+      "GMOnly": "Nur die Spielleitung kann das Feld ändern.",
+      "Gone": "Das Pokémon ist nicht mehr im Kampf.",
+      "Missing": "Pokérole – Funktionale Fähigkeiten: „Wetter & Felder“ ist nicht aktiv – wetter- und feldabhängige Fähigkeiten bleiben ohne Wirkung.",
+      "NoteConvert": "{ability}: {from} gilt als {to} (Effektivität und Feld-Boni angepasst)",
+      "AirLockText": "Klimaschutz: Solange dieses Pokémon im Kampf ist, hat {weather} keine Wirkung.",
+      "AirLockButton": "Wetter beenden",
+      "NightBlocked": "{ability} würde das Wetter setzen, aber zu dieser Tageszeit ist es laut Feld-Modul nicht möglich. Trotzdem setzen?",
+      "IndoorBlocked": "{ability} würde das Wetter setzen, aber in dieser Umgebung (drinnen) ist es laut Feld-Modul nicht möglich. Trotzdem setzen?",
+      "StalemateRoll": "Willen würfeln",
+      "StalemateTitle": "Patt: Willenswurf",
+      "StalemateResult": "{n} Erfolge (Wille {will})",
+      "StalemateTie": "Gleichstand – noch einmal würfeln.",
+      "StalemateWinner": "<b>{name}</b> setzt sich durch: {field}."
+    },
+    "Dialog": {
+      "Legend": "Fähigkeiten & Items"
+    },
+    "Entry": {
+      "accDice": "{value} Genauigkeitswürfel",
+      "accConst": "{value} Erfolge (Genauigkeit)",
+      "dmgDice": "{value} Schadenswürfel",
+      "dmgConst": "{value} Erfolge (Schaden)",
+      "critDice": "{value} Würfel bei Volltreffer",
+      "painIgnore": "Schmerzmali ignoriert",
+      "stab": "STAB durch Typumwandlung"
+    },
+    "Note": {
+      "sheerForce": "(statt der Zusatzeffekte)",
+      "hustle": "(zusätzliche Low Accuracy)",
+      "analytic": "(nur wenn langsamer als das Ziel)",
+      "superEffectiveOnly": "(nur bei sehr effektiv)",
+      "noGuard": "(nur wenn zu Rundenbeginn erklärt)",
+      "auraBreak": "(umgekehrt durch Aura-Umkehr)",
+      "critArmor": "(Kampfpanzer/Panzerhaut: kein Volltreffer-Bonus)",
+      "nextMove": "(nur nächste Attacke)",
+      "untilEnd": "(bis Kampfende)",
+      "rivalrySame": "(Ziel hat dasselbe Geschlecht: Stärke +1)",
+      "rivalryOther": "(Ziel hat ein anderes Geschlecht: Stärke −1)",
+      "defeatist": "(nur wenn der Loyalitätswurf mit 2 Erfolgen misslingt)",
+      "tangledFeet": "(Ziel ist verwirrt: zusätzliche Low Accuracy)",
+      "choiceNew": "(wird für diesen Kampf als gewählte Attacke festgelegt)",
+      "choiceLocked": "(gewählte Attacke)",
+      "choiceOther": "(andere Attacke – gewählt ist {move})",
+      "brightPowder": "(zusätzliche Low Accuracy gegen dieses Ziel)"
+    },
+    "Convert": {
+      "flying": "Normal-Attacken gelten als Flug – Effektivität bitte selbst prüfen.",
+      "electric": "Normal-Attacken gelten als Elektro – Effektivität bitte selbst prüfen.",
+      "fairy": "Normal-Attacken gelten als Fee – Effektivität bitte selbst prüfen.",
+      "ice": "Normal-Attacken gelten als Eis – Effektivität bitte selbst prüfen.",
+      "normal": "Diese Attacke gilt als Normal – Effektivität bitte selbst prüfen.",
+      "water": "Schall-Attacken gelten als Wasser – Effektivität bitte selbst prüfen."
+    },
+    "Hint": {
+      "merciless": "Ist das Ziel vergiftet, gilt der Treffer als Volltreffer.",
+      "superLuck": "Die Attacke hat „Hohe Volltrefferquote“ (stapelt sich).",
+      "neverMiss": "Die Attacke gilt als „Trifft immer“.",
+      "mindsEye": "Nachts gilt jede Attacke als „Trifft immer“; Normal und Kampf treffen Geist.",
+      "parentalBond": "Schadenswurf zweimal würfeln, das höhere Ergebnis zählt.",
+      "sereneGrace": "+2 Zufallswürfel für alle Zusatzeffekte dieser Attacke.",
+      "rivalry": "Gleiches Geschlecht beim Ziel: Stärke +1, anderes Geschlecht: Stärke −1.",
+      "critArmorMixed": "Volltreffer: Bei diesen Zielen zählt der Bonus nicht – getrennt würfeln oder abziehen.",
+      "noRecoil": "Kein Rückstoß-Schaden für dieses Pokémon.",
+      "supersweet": "Gegner in Reichweite können dieser Attacke nicht ausweichen.",
+      "reaction1": "Die Attacke gilt als „Reaktion 1“.",
+      "mycelium": "Die Attacke gilt als „Trifft immer“ und „Späte Reaktion 1“.",
+      "unawareSelf": "Steigerungen und Senkungen der Werte des Ziels werden ignoriert.",
+      "unawareTarget": "Das Ziel ignoriert Steigerungen und Senkungen der Werte des Angreifers.",
+      "libero": "Das Pokémon nimmt vor der Attacke deren Typ an.",
+      "noReaction": "Gegen dieses Ziel sind keine Reaktions-Attacken möglich.",
+      "goodAsGold": "Das Ziel kann nicht mit Status-Attacken anvisiert werden.",
+      "wonderSkin": "Chance-Würfel der Zusatzeffekte gegen dieses Ziel −2.",
+      "shieldDust": "Zusatzeffekte durch Chance-Würfel wirken nicht gegen dieses Ziel.",
+      "magicBounce": "Status-Attacken gegen dieses Ziel werden auf den Angreifer zurückgeworfen.",
+      "weightUser": "Gewicht des Anwenders nach Ermessen der SL erhöht/verringert – Schadenswürfel entsprechend anpassen.",
+      "weightTarget": "Das Ziel ist durch seine Fähigkeit schwerer/leichter (nach Ermessen der SL) – Schadenswürfel entsprechend anpassen.",
+      "stickyHold": "Das Item des Ziels kann nicht entfernt, gestohlen oder getauscht werden.",
+      "suctionCups": "Das Ziel kann nicht zum Auswechseln gezwungen werden."
+    },
+    "Sheet": {
+      "Automated": "Fähigkeit automatisiert",
+      "NoPassiveNow": "Derzeit keine Werteänderung (wirkt ggf. in Würfen oder unter Bedingungen).",
+      "NotCounted": "zählt nicht – gleiche Herkunft, höherer Wert vorhanden",
+      "ItemAutomated": "Item automatisiert"
+    },
+    "Defense": {
+      "Immune": "{ability}: kein Schaden.",
+      "HealButton": "{name}: {n} KP heilen (statt Schaden)",
+      "Flat": "{ability}: Gesamtschaden {n}",
+      "TintedLens": "{ability}: eine Resistenz ignoriert.",
+      "IgnoreImmunity": "{ability}: Immunität ignoriert.",
+      "IgnoredAbility": "{ability} ignoriert {target}.",
+      "TeraShell": "{ability}: volle KP – Treffer gilt als nicht sehr effektiv.",
+      "Infiltrator": "{ability}: Kraftfeld ignoriert.",
+      "Disguise": "{ability}: Schaden auf 0 reduziert (einmal pro Szene).",
+      "Sturdy": "{ability}: bleibt bei 1 KP (einmal pro Szene).",
+      "IceFace": "{ability}: Eisgesicht prüfen – 2 Schaden lassen das Eis brechen (Formwechsel)."
+    },
+    "Trigger": {
+      "Apply": "Anwenden",
+      "NoGM": "Keine Spielleitung online – Auslöser kann nicht gespeichert werden.",
+      "NotOwner": "Das darf nur die Spielleitung oder der Besitzer.",
+      "Stat": "{ability} ({name}): {changes}",
+      "DiceScene": "{ability} ({name}): +{n} Würfel für {type}-Attacken bis Kampfende",
+      "DiceNext": "{ability} ({name}): +{n} Würfel für die nächste {type}-Attacke",
+      "ContactChance": "{ability} ({name}):",
+      "Chance": "{n} Chance-Würfel: {ailment} für {name}",
+      "ChanceRandom": "{n} Chance-Würfel: {ailments} für {name}",
+      "ChanceOnly": "{n} Chance-Würfel",
+      "ChanceSuccess": "Chance-Wurf erfolgreich!",
+      "ChanceFail": "Chance-Wurf fehlgeschlagen.",
+      "AilmentApplied": "{name}: {ailment} angewendet.",
+      "AilmentAlready": "{name} hat bereits {ailment}.",
+      "AilmentImmune": "{name} ist gegen {ailment} immun.",
+      "AilmentFailed": "{ailment} konnte bei {name} nicht angewendet werden.",
+      "RoughSkin": "{ability}: {name} wählt –",
+      "Damage": "{name}: {n} Schaden",
+      "TypelessDice": "{n} Würfel typloser Schaden",
+      "Damp": "{ability} hat keine Wirkung (Feuchtigkeit ist im Feld).",
+      "Aftermath": "{ability}: {name} erleidet Schaden",
+      "SwitchOut": "{ability}: {name} ist auf halben KP – kehrt in den Pokéball zurück.",
+      "Notice": "{ability} ({name}) wird ausgelöst.",
+      "Field": "{ability} ({name}): {field}",
+      "FieldBlocked": "Das aktuelle Wetter/Feld lässt sich nicht verdrängen.",
+      "Heal": "{name}: {n} KP heilen",
+      "Healed": "{name} heilt {n} KP.",
+      "CureChance": "{n} Chance-Würfel: Status von {name} heilen",
+      "CureAll": "Alle Status von {name} heilen",
+      "Cured": "{name}: {ailments} geheilt.",
+      "RoundAbility": "{ability} ({name}):",
+      "PoisonHeal": "{ability} ({name}): heilt statt Giftschaden –",
+      "EndOfRound": "Ende Runde {round} – Fähigkeiten",
+      "StartOfRound": "Runde {round} – Fähigkeiten",
+      "Entry": "Kampfbeginn – Fähigkeiten",
+      "Redirect": "{ability}: {name} zieht {move} auf sich!",
+      "QuickDraw": "{name} handelt in dieser Runde zuerst.",
+      "NoAbilityDamage": "{name} erleidet durch {ability} keinen Schaden aus Fähigkeiten.",
+      "WonderSkin": "{ability}: keine Chance-Würfel gegen {name}.",
+      "ColorChange": "{ability}: {name} wird zum Typ {type}.",
+      "LiquidOoze": "{ability}: {name} erleidet Schaden, statt zu heilen.",
+      "Truant": "{ability} ({name}): Loyalitätswurf (2 Erfolge) – sonst setzt es diese Runde aus.",
+      "EarlyBird": "{ability}: {name} braucht nur 2 Erfolge beim {attr}-Wurf zum Aufwachen (nicht bei Erholung/Rest)."
+    },
+    "Status": {
+      "AilmentBlocked": "{name} ist durch {ability} vor {ailment} geschützt.",
+      "StatBlocked": "{ability}: {stat} von {name} kann nicht gesenkt werden.",
+      "MirrorArmor": "{ability} ({name}): Die Senkung von {stat} ({n}) wird auf {target} zurückgeworfen – bitte dort anwenden.",
+      "GuardDog": "{ability} ({name}): Stärke steigt stattdessen um 2.",
+      "Contrary": "{ability} ({name}): Die Änderung wird umgekehrt.",
+      "Synchronize": "{ability} ({name}): {target} erleidet ebenfalls {ailment} – bitte dort anwenden (Immunitäten zählen).",
+      "AilmentDamage": "{name} erleidet {n} Schaden durch {ailment}.",
+      "NoAilmentDamage": "{name} erleidet durch {ability} keinen Schaden durch {ailment}.",
+      "ApplyDamage": "Schaden anwenden",
+      "LethalNote": "Davon {n} tödlicher Schaden (optionale Regel aktiv)."
+    },
+    "Item": {
+      "Speaker": "Items",
+      "HighCrit": "Die Attacke hat „Hohe Volltrefferquote“.",
+      "Reaction5": "Die gewählte Attacke hat „Reaktion 5“.",
+      "LifeOrb": "Die Attacke erhält zusätzlich „Rückstoß“.",
+      "LoadedDice": "+2 Chance-Würfel für jeden Zusatzeffekt.",
+      "PowerHerb": "Power Herb: Die Aufladung entfällt (einmalig).",
+      "SafetyGoggles": "Das Ziel ist immun gegen die Zusatzeffekte von Pulver-Attacken.",
+      "Consume": "{item} verbrauchen",
+      "Consumed": "Item verbraucht.",
+      "Gone": "Das Item ist nicht mehr vorhanden.",
+      "Flat": "{item}: Gesamtschaden {n}",
+      "LifeOrbRecoil": "{item}: {name} erleidet Rückstoß.",
+      "Immune": "{item}: {name} erleidet keinen Schaden.",
+      "Pops": "{item} von {name} platzt!",
+      "FocusSash": "{item}: {name} bleibt bei 1 KP.",
+      "StickyBarb": "{item} geht auf {name} über.",
+      "EjectButton": "{item}: {name} wird ausgewechselt.",
+      "RedCard": "{item}: {name} muss ausgewechselt werden.",
+      "EndOfRound": "Ende Runde {round} – Items",
+      "Entry": "Kampfbeginn – Items",
+      "LeftoversLast": "Danach aufgebraucht:",
+      "Orb": "Status für {name} anwenden",
+      "UmbrellaNote": "{item}: Das Wetter wirkt nicht auf diese Attacke.",
+      "DestinyKnot": "{item} ({name}): {target} verliebt sich ebenfalls – bitte dort anwenden.",
+      "RedCardSuction": "{item}: {name} kann wegen {ability} nicht ausgewechselt werden.",
+      "Extended": "{item}: Dauer {n} Runden.",
+      "Seed": "<b>{name}</b> – {item} ({terrain}): {changes}",
+      "SeedTitle": "Samen"
+    },
+    "Potion": {
+      "Apply": "Anwenden",
+      "Title": "{item} anwenden",
+      "Target": "Ziel",
+      "Amount": "KP heilen",
+      "HP": "KP",
+      "Use": "Anwenden",
+      "Cancel": "Abbrechen",
+      "UnitsInfo": "Flaschen: {text} (1 Einheit = 1 KP, eine Flasche pro Anwendung).",
+      "RoundRoom": "Heillimit im Kampf: noch {left} von {limit} KP in dieser Runde.",
+      "NoTarget": "Kein Ziel – bitte ein Token anvisieren.",
+      "Empty": "Keine Einheiten mehr übrig.",
+      "Fainted": "kampfunfähig",
+      "Blocked": "Heilsperre bis morgen",
+      "NotFainted": "{name} ist nicht kampfunfähig.",
+      "BlockedTitle": "Heilsperre",
+      "BlockedAsk": "{name} hat heute schon Max Potion oder Full Restore erhalten und kann bis zum nächsten Tag nicht weiter geheilt werden. Sperre aufheben?",
+      "BlockedWarn": "{name} kann bis zum nächsten Tag nicht weiter geheilt werden (Max Potion / Full Restore). Die SL kann die Sperre aufheben.",
+      "BlockedNote": "{name}: keine KP-Heilung bis zum nächsten Tag.",
+      "BlockSet": "{name} kann bis zum nächsten Tag nicht weiter geheilt werden.",
+      "LimitReached": "{name} hat in dieser Runde schon {limit} KP Heilung erhalten.",
+      "NothingToHeal": "{name} hat bereits volle KP.",
+      "NoStatus": "{name} hat keinen Zustand, den dieses Item heilt.",
+      "Healed": "{name} heilt {n} KP.",
+      "Full": "{name} heilt alle KP.",
+      "Revived": "{name} kommt wieder zu Bewusstsein ({hp} KP).",
+      "Stabilized": "{name} ist stabilisiert, bleibt aber kampfunfähig (dafür braucht es Revive).",
+      "Cured": "{name}: {ailments} geheilt.",
+      "Used": "{user} setzt {item} bei {name} ein.",
+      "LeftItems": "Übrig: {n}.",
+      "LeftNone": "Das Item ist aufgebraucht.",
+      "Failed": "Das Item konnte nicht angewendet werden.",
+      "MedicineFlavor": "Clever + Medicine (Item einsetzen)",
+      "MedicineResult": "{n} Erfolge (benötigt {req})",
+      "MedicineOk": "Das Item wird eingesetzt.",
+      "MedicineFail": "Misslungen – das Item bleibt erhalten.",
+      "LethalShort": "{n} tödlich",
+      "LethalInfo": "Tödliche Wunden: {n} – kosten 2 Einheiten pro Punkt und werden nach den normalen KP geheilt.",
+      "LethalHealed": "Davon {n} tödliche Wunde(n) geschlossen ({units} Einheiten).",
+      "LethalNoRevive": "{name} hat zu viele tödliche Wunden – Revive reicht nicht (Max Revive oder Revival Herb nötig).",
+      "Bottle": "Flasche",
+      "BottleOpen": "Angebrochen: {open}/{size} Einheiten",
+      "BottleNew": "Neue Flasche: {size} Einheiten ({n} voll)",
+      "OpenShort": "angebrochen {open}/{size}",
+      "FullShort": "{n} voll",
+      "LeftBottles": "Übrig: {text}."
+    },
+    "Berry": {
+      "Speaker": "Beeren",
+      "Eats": "{name} isst {item}.",
+      "Stolen": "{name} schnappt sich {item} von {target} und isst sie.",
+      "Cured": "{name} ist geheilt: {ailments}.",
+      "Healed": "{name} heilt {n} KP.",
+      "LethalHealed": "Dazu wird {n} tödlicher Schaden geheilt.",
+      "Limit": "Heillimit im Kampf: höchstens {limit} KP pro Runde.",
+      "NoEffect": "Bei {name} bewirkt die Beere nichts.",
+      "CheekPouch": "{ability}: {name} heilt zusätzlich {n} KP.",
+      "CudChew": "{ability}: {name} kaut {item} wieder hoch – die Beere wirkt in diesem Kampf noch ein zweites Mal.",
+      "Harvest": "{ability}: {item} wächst nach dem Kampf nach.",
+      "HarvestDone": "Nach dem Kampf ist bei {name} nachgewachsen: {items}.",
+      "Unnerved": "{name} kann {item} nicht essen – {foe} macht es mit {ability} nervös.",
+      "TriggerStatus": "{name} könnte jetzt {item} essen.",
+      "TriggerHp": "{name} ist unter der Hälfte der KP und könnte {item} essen.",
+      "Eat": "{item} essen",
+      "Feed": "Füttern",
+      "StealNote": "{name} kann {item} des Ziels fressen.",
+      "StealButton": "{item} fressen"
+    },
+    "Herb": {
+      "WhiteTrigger": "Werte von {name} wurden gesenkt – {item} kann sie wiederherstellen.",
+      "WhiteUse": "{item} benutzen",
+      "WhiteDone": "{item}: Die gesenkten Werte von {name} sind wiederhergestellt.",
+      "Power": "{item}: {name} muss {move} nicht aufladen."
+    },
+    "Extra": {
+      "Dancer": "{ability}: {name} darf sofort als freie Aktion {move} mit {n} Erfolgen bei der Genauigkeit einsetzen – Schaden wird normal gewürfelt.",
+      "DancerRampage": "Rampage-Attacken nur einmal.",
+      "Gulp": {
+        "gulping": "{ability}: {name} wechselt in die Schlingform.",
+        "gorging": "{ability}: {name} wechselt in die Stopfform.",
+        "Spit": "{ability}: {name} spuckt auf {target}!",
+        "Paralyze": "{name}: Paralyse"
+      },
+      "Symbiosis": "{ability}: {name} gibt {item} an {target} weiter.",
+      "Receiver": "{ability}: {name} kann {copied} von {target} für 24 Stunden übernehmen.",
+      "CopyButton": "{copied} übernehmen",
+      "Copied": "{name} hat jetzt {copied} (24 Stunden).",
+      "CopyExpired": "Bei {name} ist die Kopie abgelaufen: {list}.",
+      "Regenerator": "{ability}: {name} kann sich heute außerhalb des Kampfes um bis zu {n} KP erholen.",
+      "Regenerated": "{name} regeneriert {n} KP und {l} tödlichen Schaden.",
+      "RegenUsed": "Regenerator wurde heute schon genutzt."
+    },
+    "Moves": {
+      "NoLowAcc": "Low Accuracy entfällt",
+      "LowAcc4": "Low Accuracy steigt auf 4",
+      "NeverMiss": "trifft immer (Never Miss)",
+      "TypeTo": "wird zum Typ {type} (+2 Würfel)",
+      "HydroSteam": "Sonne mindert den Schaden nicht, +2 Würfel",
+      "ExtraTarget": "darf ein weiteres Ziel treffen",
+      "Reaction1": "hat Reaction 1",
+      "NeedsTerrain": "Ohne aktives Feld schlägt die Attacke fehl.",
+      "NeedsSnow": "Schlägt fehl, wenn weder Hagel noch Schnee herrscht.",
+      "Growth": "Stärke und Spezial steigen um 2 statt 1.",
+      "NoCharge": "kein Aufladen nötig",
+      "DoubleCharge": "braucht zwei Aufladeaktionen",
+      "HealComplete": "wird zur vollständigen Heilung (Complete Heal)",
+      "HealMinor": "heilt nur 1 KP",
+      "HealCompleteNote": "{move}: vollständige Heilung ({source}).",
+      "HealMinorNote": "{move}: nur 1 KP Heilung ({source}).",
+      "Night": "Nacht",
+      "NoteType": "{move} wird zum Typ {type}."
+    },
+    "Shape": {
+      "Title": "Formwandel",
+      "Changed": "<b>{name}</b> – {ability}: wird zum Typ {type}.",
+      "Restored": "<b>{name}</b> – {ability}: wieder ursprünglicher Typ.",
+      "IceFace": "<b>{name}</b> – {ability}: Das Eis bildet sich im Schnee/Hagel neu."
+    },
+    "LockOn": {
+      "Name": "Zielschuss",
+      "Note": "nächste Attacke nach Zielschuss"
+    },
+    "MindReader": {
+      "Name": "Willensleser",
+      "Note": "nächste Attacke gegen dieses Ziel",
+      "EvadeNote": "+{n} automatische Erfolge gegen diesen Angreifer",
+      "NoTarget": "Willensleser: Bitte zuerst den Gegner anvisieren, damit der Bonus weiß, für wen er gilt."
+    }
+  },
+  "PBUFF": {
+    "Category": {
+      "move": "Attacke/Item",
+      "field": "Feldeffekt",
+      "ability": "Fähigkeit"
+    },
+    "Hint": "Innerhalb einer Kategorie zählt nur der höchste Wert – verschiedene Kategorien stapeln. Attacken und Items stapeln laut Regelbuch nicht miteinander und teilen sich deshalb eine Kategorie.",
+    "ThisCategory": "Werte für: {category}",
+    "ClearCategory": "Diese Kategorie leeren",
+    "Total": "Gesamt aus allen Kategorien",
+    "Settings": {
+      "Enabled": {
+        "Name": "Buffs/Debuffs nach Herkunft",
+        "Hint": "Teilt Erhöhungen und Senkungen im Effekte-Reiter in Attacke/Item, Feldeffekt und Fähigkeit auf. Innerhalb einer Kategorie zählt nur der höchste Wert, Kategorien stapeln miteinander. Werte aus Attacken-Effekten landen automatisch bei „Attacke/Item“."
+      }
+    },
+    "Auto": "automatisch",
+    "NotCounted": "zählt nicht (gleiche Herkunft, höherer Wert vorhanden)",
+    "TotalAuto": "Gesamt aus allen Kategorien, inkl. automatischer Werte"
+  },
+  "PSH": {
+    "Title": "Schild-Attacken",
+    "NoGM": "Keine SL online – Schildwirkungen können nicht gespeichert werden.",
+    "NotAllowed": "Nur die SL oder der Besitzer des geschützten Pokémon kann das auslösen.",
+    "OnePerRound": "{name} hat in dieser Runde schon eine Schild-Attacke eingesetzt.",
+    "FieldMissing": "Pokérole – Shield Moves: Die Schadensreduktion braucht pokerole-field mit automatischem Schadenswurf.",
+    "UnseenFist": "Unsichtbare Faust",
+    "ApplyDamage": "Schaden anwenden",
+    "Card": {
+      "Active": "{move} schützt {name}!",
+      "Failed": "{move} von {name} ist fehlgeschlagen.",
+      "Targets": "Geschützt: {names}",
+      "UntilHit": "Hält bis zum nächsten Treffer, höchstens bis Rundenende.",
+      "UntilRound": "Hält bis zum Ende der Runde.",
+      "UntilRoundEndure": "Hält bis Rundenende und lädt sich im nächsten eigenen Zug wieder auf.",
+      "Penalty": "Schild-Attacke in Folge: Low Accuracy {n} wurde angerechnet.",
+      "NextPenalty": "Nächste Runde erneut ein Schild: Low Accuracy {n}."
+    },
+    "Desc": {
+      "Reduce": "−{n} Schaden durch physische/spezielle Attacken",
+      "ReduceReaction": "−{n} Schaden durch Reaktions-Attacken",
+      "Negate": "hebt Zusatzeffekte auf",
+      "NegateReaction": "hebt Zusatzeffekte von Reaktions-Attacken auf",
+      "ContactStat": "Kontakt: {stat} {n}",
+      "ContactAilment": "Kontakt: {ailment}",
+      "ContactDice": "Kontakt: {n} Würfel typloser Schaden",
+      "Endure": "bleibt bei 1 KP statt besiegt zu werden"
+    },
+    "Damage": {
+      "Reduced": "{shield}: −{n} Schaden",
+      "Ignored": "{move} ignoriert {shield}.",
+      "Broken": "Der Schild von {name} ist für den Rest der Runde weg.",
+      "Endure": "{shield}: {name} hält mit 1 KP durch!"
+    },
+    "Effect": {
+      "Negated": "{shield} hebt den Zusatzeffekt auf {name} auf."
+    },
+    "Contact": {
+      "Text": "{attacker} hat {shield} von {defender} berührt!",
+      "StatButton": "{name}: {stat} {n}",
+      "AilmentButton": "{name}: {ailment}",
+      "DiceButton": "{n} Würfel gegen {name}",
+      "DiceResult": "{name} erleidet {n} typlosen Schaden (ignoriert Verteidigung).",
+      "StatDone": "{name}: {stat} {n}",
+      "AilmentDone": "{name}: {ailment}",
+      "AlreadyHas": "{name} hat diesen Status schon.",
+      "Immune": "{name} ist dagegen immun."
+    },
+    "Tracker": {
+      "Spent": "verbraucht",
+      "GMHint": "Klick: Schilde entfernen"
+    },
+    "Stat": {
+      "Strength": "Stärke",
+      "Dexterity": "Geschick",
+      "Special": "Spezial",
+      "Defense": "Verteidigung",
+      "SpDefense": "Spez.-Vert."
+    },
+    "Settings": {
+      "enabled": {
+        "Name": "Schild-Attacken automatisieren",
+        "Hint": "Schild-Attacken werden nach erfolgreichem Genauigkeitswurf aktiv und schützen im Schadenswurf."
+      },
+      "duration": {
+        "Name": "Schild-Attacken: Dauer des Schilds",
+        "Hint": "Eine Schild-Attacke ist eine Reaktion auf einen Angriff. Wähle, ob sie nur den nächsten Treffer abfängt oder die ganze Runde hält (Ausdauer hält immer die Runde).",
+        "attack": "Nächster Treffer (höchstens bis Rundenende)",
+        "round": "Ganze Runde"
+      },
+      "onePerRound": {
+        "Name": "Schild-Attacken: Nur eine Schild-Attacke pro Runde",
+        "Hint": "Sperrt eine zweite Schild-Attacke desselben Pokémon in derselben Runde."
+      },
+      "penaltyGrowth": {
+        "Name": "Schild-Attacken: Abzug für Schild-Attacken in Folge",
+        "Hint": "Low Accuracy, wenn in aufeinanderfolgenden Runden ein Schild eingesetzt wird. Setzt sich nach einer Runde ohne Schild zurück.",
+        "double": "Verdoppelnd: 2, 4, 8 …",
+        "linear": "Linear: 2, 4, 6 …"
+      },
+      "negateEffects": {
+        "Name": "Schild-Attacken: Zusatzeffekte aufheben",
+        "Hint": "Effekt-Knöpfe gegnerischer Attacken überspringen Ziele, die durch Schutzschild, Scanner, Rundumschutz usw. geschützt sind."
+      },
+      "contactEffects": {
+        "Name": "Schild-Attacken: Kontakt-Wirkungen",
+        "Hint": "Königsschild, Bunker usw.: Chatkarte mit Knopf, wenn eine nicht-reichweitige physische Attacke den Schild trifft."
+      }
+    }
+  },
+  "PMA": {
+    "Settings": {
+      "enabled": {
+        "Name": "Mehrfach-Aktionen automatisieren",
+        "Hint": "Double, Triple und Successive Actions werden am Accuracy-Knopf in einem Zug abgewickelt: Anzahl wählen, alle Genauigkeitswürfe mit steigenden Erfolgen, danach Schaden pro Treffer."
+      },
+      "fixedCount": {
+        "Name": "Mehrfach-Aktionen: Double/Triple immer voll ausführen",
+        "Hint": "An: Double Action wird immer 2×, Triple Action immer 3× ausgeführt. Aus: wie Successive Actions vorher wählen („bis zu“, wie im Regelbuch). Successive Actions wird immer abgefragt."
+      },
+      "perHit": {
+        "Name": "Mehrfach-Aktionen: Sonderregeln pro Treffer",
+        "Hint": "Triple Axel und Triple Kick (Low Accuracy und Zusatzwürfel pro Treffer), Rollout und Ice Ball (Zusatzwürfel beim 5. Treffer), Scale Shot und Triple Arrows (Hinweis, wenn alle Aktionen treffen)."
+      }
+    },
+    "AskTitle": "{move}: Wie oft?",
+    "AskHint": "Verbleibende Aktionen in dieser Runde: {remaining}. Alle Aktionen gehen auf dasselbe Ziel.",
+    "Required": "Benötigte Erfolge",
+    "Kind": {
+      "double": "Double Action: dieselbe Attacke bis zu {max}× in diesem Zug.",
+      "triple": "Triple Action: dieselbe Attacke bis zu {max}× in diesem Zug.",
+      "successive": "Successive Actions: dieselbe Attacke bis zu {max}× in diesem Zug – vorher ansagen."
+    },
+    "Short": {
+      "double": "Double Action",
+      "triple": "Triple Action",
+      "successive": "Successive Actions"
+    },
+    "Capped": "Nur noch {n} von {max} Aktionen in dieser Runde übrig.",
+    "NoActions": "Keine Aktionen mehr in dieser Runde übrig.",
+    "AlreadyUsed": "Diese Attacke wurde in dieser Runde schon eingesetzt.",
+    "Disabled": "Diese Attacke ist gesperrt.",
+    "NotAuthor": "Nur der Ersteller der Karte oder die Spielleitung kann das.",
+    "Failed": "Die Mehrfach-Aktion konnte nicht vollständig ausgeführt werden – Details in der Konsole.",
+    "Summary": "{hits} von {n} Aktionen treffen.",
+    "Action": "Aktion {n}:",
+    "Hit": "Treffer",
+    "Miss": "verfehlt",
+    "Unknown": "Ergebnis unklar – bitte selbst prüfen",
+    "Damage": "Schaden – Treffer {n}",
+    "DamageExtra": "Schaden – Treffer {n} (+{dice} Würfel)",
+    "SameTarget": "Alle Treffer gehen auf dasselbe Ziel – Ziel markiert lassen und den Schaden pro Treffer würfeln.",
+    "CardGone": "Die ursprüngliche Attackenkarte ist nicht mehr vorhanden.",
+    "DialogHit": "Treffer {n}",
+    "DialogExtra": "+{dice} Würfel bereits eingetragen",
+    "AllHit": {
+      "ScaleShot": "Alle 5 Aktionen haben getroffen: Geschick +1, Verteidigung −1 für den Anwender.",
+      "TripleArrows": "Alle 3 Treffer gelandet: Physische und spezielle Attacken des Anwenders erhalten „Hohe Volltrefferquote“ für die Szene."
+    },
+    "ReactionHint": "Vor der nächsten Aktion kann der Gegner reagieren (Clash/Evade auf der Genauigkeitskarte). Bei erfolgreicher Reaktion keinen Schaden würfeln.",
+    "Next": "Aktion {n} von {count} würfeln (benötigt {req})",
+    "Abort": "Serie beenden",
+    "SummaryAborted": "Serie nach {n} von {count} Aktionen beendet – {hits} Treffer."
+  },
+  "PLT": {
+    "Title": "Tödlicher Schaden",
+    "Toggle": "Tödlicher Schaden (optionale Regel) ein/aus",
+    "On": "Tödlicher Schaden ist aktiv.",
+    "OnHint": "Schaden über 0 KP hinaus wird tödlich. Neben „Schaden anwenden“ steht „☠ No Mercy“ für Attacken, die bewusst tödlich eingesetzt werden.",
+    "Off": "Tödlicher Schaden ist aus.",
+    "OffHint": "Schaden wird wieder normal behandelt. Bestehende tödliche Wunden bleiben im Bogen stehen.",
+    "NoMercy": "No Mercy",
+    "NoMercyHint": "Den gesamten Schaden als tödlichen Schaden anwenden (Befehl „No Mercy“).",
+    "NoGM": "Keine Spielleitung online – tödlicher Schaden kann nicht gespeichert werden.",
+    "Capped": "{name}: Tödliche Wunden begrenzen die KP auf {cap}.",
+    "Warn": {
+      "Wounded": "{name} hat tödlichen Schaden erlitten ({n}). Unversorgt kommt laut Regel jede Stunde 1 Punkt dazu.",
+      "Danger": "{name} schwebt in Lebensgefahr: {n} tödlicher Schaden bei {max} Max-KP. Ein weiterer Punkt wäre tödlich.",
+      "Dies": "{name} hätte laut Regel nicht überlebt ({n} tödlicher Schaden bei {max} Max-KP). Was daraus wird, entscheidet die SL."
+    },
+    "Sheet": {
+      "Title": "Tödlicher Schaden",
+      "Value": "{n} von {max}",
+      "Cap": "Erreichbare KP: höchstens {cap}",
+      "None": "Keine tödlichen Wunden",
+      "Danger": "Lebensgefahr!",
+      "Dead": "Über der Grenze – SL entscheidet",
+      "GMHint": "Klick: +1 · Rechtsklick: −1 (Heilung)"
+    },
+    "Settings": {
+      "active": {
+        "Name": "Tödlicher Schaden aktiv",
+        "Hint": "Optionale Regel. Aus: Schaden wird normal behandelt. An: Schaden über 0 KP hinaus wird tödlich, und es gibt den „No Mercy“-Knopf. Schnell umschaltbar über den Totenkopf in der Token-Leiste."
+      },
+      "ailmentLethal": {
+        "Name": "Tödlicher Schaden: Status-Schaden tödlich",
+        "Hint": "Verbrennung 2./3. Grades und schwere Vergiftung verursachen bei aktiver Regel tödlichen Schaden (benötigt „Pokérole – Functional Abilities“ für die Markierung)."
+      },
+      "showWhenActive": {
+        "Name": "Tödlicher Schaden: Zähler bei aktiver Regel immer zeigen",
+        "Hint": "Zeigt den Totenkopf-Zähler im Bogen auch bei 0, solange die Regel aktiv ist. Sonst erscheint er nur, wenn tödliche Wunden bestehen."
+      }
+    }
+  },
+  "PBR": {
+    "Merge": {
+      "Intro": "Pokérole – Battle Rules ersetzt diese Module, die noch aktiv sind:",
+      "Question": "Jetzt abschalten und neu laden? Gespeicherte Daten (tödlicher Schaden, Buffs, Tränke, Kampf-Zustände, Einstellungen) werden danach automatisch übernommen. Die alten Daten bleiben erhalten.",
+      "StillActive": "Pokérole – Battle Rules: Die alten Einzelmodule sind noch aktiv – Effekte wirken doppelt. Bitte in der Modulverwaltung abschalten.",
+      "PlayerWarn": "Pokérole – Battle Rules: Die SL muss die alten Einzelmodule noch abschalten.",
+      "Migrated": "Pokérole – Battle Rules: Daten übernommen ({docs} Dokumente, {settings} Einstellungen).",
+      "Failed": "Pokérole – Battle Rules: Die Datenübernahme ist fehlgeschlagen – Details in der Konsole (F12). Die alten Daten sind unverändert."
+    },
+    "Badge": {
+      "ShieldUsed": "Schild-Attacke in dieser Runde schon eingesetzt.",
+      "ShieldStreak": "Nächste Schild-Attacke: Low Accuracy {n}.",
+      "Choice": "Wahl-Item: festgelegt auf {move}.",
+      "HealLimit": "Heilgrenze erreicht ({n} KP in dieser Runde).",
+      "HealBlock": "Heilsperre bis zum nächsten Tag (Max Potion / Full Restore).",
+      "Lethal": "Tödlicher Schaden: {n}"
+    }
+  }
+}

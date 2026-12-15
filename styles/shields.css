@@ -1,0 +1,10 @@
+.psh-card p { margin: 2px 0; }
+.psh-card .psh-dim { opacity: 0.75; font-size: 0.92em; }
+.psh-card.on > p:first-child { color: #1f6fb2; }
+.psh-card.contact > p:first-child, .psh-card.negate p { color: #6b4fa0; }
+.psh-card .psh-die { display: inline-block; min-width: 18px; padding: 0 3px; margin-right: 3px; text-align: center; border: 1px solid #999; border-radius: 3px; }
+.psh-card .psh-die.hit { background: #2e7d32; color: #fff; border-color: #2e7d32; }
+.psh-card button.psh-action { width: 100%; }
+.combat-tracker .psh-tracker { opacity: 0.4; margin-right: 4px; cursor: help; }
+.combat-tracker .psh-tracker.active { opacity: 1; color: #4fa3e6; }
+.combat-tracker .psh-tracker.editable { cursor: pointer; }

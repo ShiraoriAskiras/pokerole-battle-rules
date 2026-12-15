@@ -1,0 +1,63 @@
+{
+  "id": "pokerole-battle-rules",
+  "title": "Pokérole – Battle Rules",
+  "description": "Automated battle rules for Pokérole: abilities, held items, potions and berries, buffs by source, Shield Moves, Multiple Actions and the optional Lethal Damage rule. English & German.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Joberl"
+    }
+  ],
+  "url": "https://github.com/ShiraoriAskiras/pokerole-battle-rules",
+  "manifest": "https://github.com/ShiraoriAskiras/pokerole-battle-rules/releases/latest/download/module.json",
+  "download": "https://github.com/ShiraoriAskiras/pokerole-battle-rules/releases/download/v1.0.0/module.zip",
+  "bugs": "https://github.com/ShiraoriAskiras/pokerole-battle-rules/issues",
+  "readme": "https://github.com/ShiraoriAskiras/pokerole-battle-rules/blob/main/README.txt",
+  "license": "LICENSE.txt",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pokerole",
+        "type": "system",
+        "compatibility": {
+          "minimum": "0.6.8",
+          "verified": "0.6.8"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "pokerole-field",
+        "type": "module",
+        "reason": "Weather, terrain and the damage roll that abilities, items and shields hook into."
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/abilities.css",
+    "styles/buffs.css",
+    "styles/shields.css",
+    "styles/multiaction.css",
+    "styles/lethal.css"
+  ],
+  "languages": [
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
+}
