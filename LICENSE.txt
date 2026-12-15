@@ -1,4 +1,4 @@
-Copyright (c) 2026 Joberl. All rights reserved.
+Copyright (c) 2026 Shiraori Askiras. All rights reserved.
 
 This module may be installed and used in Foundry VTT for your own games.
 Copying, modifying, redistributing, re-uploading or selling this module or
