@@ -1,10 +1,12 @@
 Pokérole – Battle Rules
-by Joberl · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
+by Shiraori Askiras · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
 Recommended: Pokérole – Weather & Terrain (pokerole-field)
 
 Automates the battle rules of the Pokérole book: abilities, held items, potions
 and berries, buffs by source, Shield Moves, Multiple Actions and Lethal Damage.
 Every part can be switched on or off in the module settings.
+
+Support my work: https://ko-fi.com/shiraori_askiras
 
 INSTALL
 Paste this manifest URL into Foundry (Add-on Modules → Install Module):
