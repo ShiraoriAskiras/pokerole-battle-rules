@@ -332,7 +332,37 @@ export const ITEM_KEYS = [
   "flame-orb", "toxic-orb", "destiny-knot"
 ];
 
+function lifeOrbRecoil(actor, move) {
+  if (!actor || !move || move.system?.attributes?.recoil) return false;
+  if (!["physical", "special"].includes(move.system?.category)) return false;
+  if (heldKey(actor) !== "life-orb") return false;
+  return !["magic-guard", "rock-head"].includes(keyOf(actor));
+}
+
+function onPreDamageRollLifeOrb(ctx) {
+  if (setting("enableItems") && lifeOrbRecoil(ctx?.actor, ctx?.item)) ctx.forceRecoil = true;
+}
+
+function onPreCreateDamageMessage(message) {
+  const rs = RollState.current;
+  if (rs?.action !== "damage" || !rs.actor || !rs.move || !setting("enableItems")) return;
+  if (!/^Damage roll:/i.test(String(message.flavor ?? ""))) return;
+  const content = String(message.content ?? "");
+  if (content.includes('data-action="recoil"') || !lifeOrbRecoil(rs.actor, rs.move)) return;
+  const succ = Number(content.match(/<b>\s*(-?\d+)\s+success/i)?.[1] ?? 0);
+  const before = Math.max(succ, 1);
+  const token = rs.actor.token ?? rs.actor.getActiveTokens?.(true, true)?.[0] ?? null;
+  const tokenAttr = token ? ` data-token-uuid="${token.uuid}"` : "";
+  const btn = `<button class="chat-action" data-action="recoil" data-actor-id="${rs.actor.id}"${tokenAttr} data-damage-before-effectiveness="${before}">${loc("Item.LifeOrbButton", { item: escapeHTML(getHeldItem(rs.actor)?.name ?? "") })}</button>`;
+  const html = content.includes('<div class="action-buttons">')
+    ? content.replace('<div class="action-buttons">', `<div class="action-buttons">${btn}`)
+    : `${content}<div class="pokerole"><div class="action-buttons">${btn}</div></div>`;
+  message.updateSource({ content: html });
+}
+
 export function registerItems() {
+  Hooks.on("pokeroleField.preDamageRoll", onPreDamageRollLifeOrb);
+  Hooks.on("preCreateChatMessage", onPreCreateDamageMessage);
   Hooks.on("pokeroleField.damageTarget", onDamageTarget);
   Hooks.on("updateCombat", onUpdateCombat);
   Hooks.on("combatStart", (combat) => { lastRound.set(combat.id, combat.round); entry(combat.combatants.contents); });

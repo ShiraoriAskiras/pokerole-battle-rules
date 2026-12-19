@@ -23,6 +23,7 @@ ABILITIES & HELD ITEMS
   end of round. Values last until the combat ends.
 - Held items: type items, Life Orb, Choice items, Focus Sash, Leftovers …
   Single-use items get a "Use up" button.
+- Life Orb adds a recoil button to the damage roll.
 
 POTIONS, HEALS & BERRIES
 - Healing items get an "Apply" button (target first). Potion 2, Super 4,

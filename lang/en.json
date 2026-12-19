@@ -261,7 +261,8 @@
       "RedCardSuction": "{item}: {name} can't be switched out because of {ability}.",
       "Extended": "{item}: lasts {n} rounds.",
       "Seed": "<b>{name}</b> – {item} ({terrain}): {changes}",
-      "SeedTitle": "Seeds"
+      "SeedTitle": "Seeds",
+      "LifeOrbButton": "{item}: Roll Recoil Damage"
     },
     "Potion": {
       "Apply": "Apply",

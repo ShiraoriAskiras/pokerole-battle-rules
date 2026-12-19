@@ -261,7 +261,8 @@
       "RedCardSuction": "{item}: {name} kann wegen {ability} nicht ausgewechselt werden.",
       "Extended": "{item}: Dauer {n} Runden.",
       "Seed": "<b>{name}</b> – {item} ({terrain}): {changes}",
-      "SeedTitle": "Samen"
+      "SeedTitle": "Samen",
+      "LifeOrbButton": "{item}: Rückstoß würfeln"
     },
     "Potion": {
       "Apply": "Anwenden",
