@@ -166,13 +166,26 @@ async function copyAbility({ toUuid, sourceUuid, abilityId }) {
   return { ok: true };
 }
 
+const copyHolders = new Set();
+let copiesScanned = false;
+const hasCopy = (a) => !!a?.items?.some(i => i.type === "ability" && i.getFlag(MODULE_ID, "copied"));
+
+Hooks.on("createItem", (item) => {
+  if (item.type === "ability" && item.flags?.[MODULE_ID]?.copied && item.parent?.uuid) copyHolders.add(item.parent.uuid);
+});
+
 async function expireCopies() {
   if (!isPrimaryGM()) return;
   const now = game.time?.worldTime ?? 0;
-  const actors = new Set(game.actors?.contents ?? []);
-  for (const s of game.scenes ?? []) for (const t of s.tokens) if (t.actor && !t.actorLink) actors.add(t.actor);
-  for (const actor of actors) {
-    if (actor.type !== "pokemon") continue;
+  if (!copiesScanned) {
+    copiesScanned = true;
+    const all = new Set(game.actors?.contents ?? []);
+    for (const s of game.scenes ?? []) for (const t of s.tokens) if (!t.actorLink && t.delta?.items?.size && t.actor) all.add(t.actor);
+    for (const a of all) if (a.type === "pokemon" && hasCopy(a)) copyHolders.add(a.uuid);
+  }
+  for (const uuid of [...copyHolders]) {
+    const actor = fromUuidSync(uuid);
+    if (!actor || actor.type !== "pokemon" || !hasCopy(actor)) { copyHolders.delete(uuid); continue; }
     const expired = actor.items.filter(i => i.type === "ability" && (i.getFlag(MODULE_ID, "copied")?.until ?? Infinity) <= now);
     if (!expired.length) continue;
     const wasActive = expired.some(i => i.id === actor.system.activeAbility);
